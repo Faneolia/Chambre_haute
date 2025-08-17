@@ -1,0 +1,92 @@
+
+    <section id="ouvrages" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+          
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Ouvrage 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-book-open text-5xl text-blue-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <span>Livre numérique</span>
+                            <span class="mx-2">•</span>
+                            <span>Gratuit</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">La Prière qui perce les cieux</h3>
+                        <p class="text-gray-600 mb-4">
+                            Un guide pratique pour une vie de prière efficace, avec des exemples bibliques et des conseils pratiques.
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="livre-priere.pdf" class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-medium transition text-sm inline-flex items-center">
+                                <i class="fas fa-download mr-2"></i> Télécharger
+                            </button>
+                            <a href="lecture-en-ligne.html" class="bg-white hover:bg-gray-100 text-blue-800 border border-blue-200 px-4 py-2 rounded-lg font-medium transition text-sm inline-flex items-center">
+                                <i class="fas fa-book-open mr-2"></i> Lire en ligne
+                            </button>
+                        /div>
+                    </div>
+                </div>
+                
+                <!-- Ouvrage 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-book text-5xl text-blue-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <span>Livre recommandé</span>
+                            <span class="mx-2">•</span>
+                            <span>Disponible en librairie</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">La Puissance du Saint-Esprit</h3>
+                        <p class="text-gray-600 mb-4">
+                            Une exploration approfondie de la personne et de l'œuvre du Saint-Esprit dans la vie du croyant.
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="livre-esprit.html" class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-medium transition text-sm inline-flex items-center">
+                                <i class="fas fa-info-circle mr-2"></i> Plus d'infos
+                            </button>
+                            <a href="acheter-livre.html" class="bg-white hover:bg-gray-100 text-blue-800 border border-blue-200 px-4 py-2 rounded-lg font-medium transition text-sm inline-flex items-center">
+                                <i class="fas fa-shopping-cart mr-2"></i> Acheter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ouvrage 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-bookmark text-5xl text-blue-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <span>Guide pratique</span>
+                            <span class="mx-2">•</span>
+                            <span>Gratuit</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">40 Jours avec Jésus</h3>
+                        <p class="text-gray-600 mb-4">
+                            Un parcours de méditation quotidienne pour approfondir votre relation avec Christ pendant 40 jours.
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="guide-40-jours.pdf" class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-medium transition text-sm inline-flex items-center">
+                                <i class="fas fa-download mr-2"></i> Télécharger
+                            </button>
+                            <a href="programme-40-jours.html" class="bg-white hover:bg-gray-100 text-blue-800 border border-blue-200 px-4 py-2 rounded-lg font-medium transition text-sm inline-flex items-center">
+                                <i class="fas fa-calendar-alt mr-2"></i> Programme
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="tous-ouvrages.html" class="inline-flex items-center text-blue-700 font-medium">
+                    Voir tous les ouvrages <i class="fas fa-chevron-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ouvrages Bibliques</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="prieres.html">Prières</a></li>
+      <li><a href="temoignages.html">Témoignages</a></li>
+      <li><a href="enseignements.html">Enseignements</a></li>
+      <li><a href="ouvrages.html">Ouvrages</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <h1>Ouvrages Bibliques</h1>
+    <div class="books-list">
+      <article class="book">
+        <h2>Le Livre de la Foi</h2>
+        <p>Description courte du livre.</p>
+        <button onclick="payWithPayPal('Le Livre de la Foi', 10)">Acheter via PayPal (10€)</button>
+        <button onclick="showMobileMoneyQR('Airtel')">Payer Airtel Money</button>
+        <button onclick="showMobileMoneyQR('Moov')">Payer Moov Money</button>
+      </article>
+    </div>
+    <div id="qr-code-container"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

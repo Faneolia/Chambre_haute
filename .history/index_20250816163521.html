@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Chambre Haute de Prière</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #ffffff, #e0f2fe);
+    }
+
+    .active {
+      font-weight: bold;
+      color: #2563eb;
+    }
+  </style>
+</head>
+
+<body class="text-gray-800">
+  <!-- HEADER -->
+  <header class="bg-white shadow-md p-4 flex justify-between items-center sticky top-0 z-50">
+    <h1 class="text-xl font-bold text-blue-700">La Chambre Haute de Prière</h1>
+    <nav class="space-x-4">
+      <button class="nav-btn active" data-section="home">Accueil</button>
+      <button class="nav-btn" data-section="prayers">Prières</button>
+      <button class="nav-btn" data-section="teachings">Enseignements</button>
+      <button class="nav-btn" data-section="testimonies">Témoignages</button>
+      <button class="nav-btn" data-section="books">Ouvrages</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="p-6">
+    <!-- Accueil -->
+    <section id="home" class="section">
+      <h2 class="text-2xl font-bold mb-4">Bienvenue</h2>
+      <p class="mb-4">Bienvenue sur <strong>La Chambre Haute de Prière</strong>, un espace de foi, de méditation et de partage spirituel. Explorez nos prières, témoignages, enseignements et ouvrages bibliques pour nourrir votre vie spirituelle.</p>
+      <a href="https://wa.me/241XXXXXXXX" target="_blank"
+        class="bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700">📱 Rejoindre le groupe WhatsApp</a>
+    </section>
+
+    <!-- Prières -->
+    <section id="prayers" class="section hidden">
+      <h2 class="text-2xl font-bold mb-4">Prières par thématiques</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>🙏 Prière pour la guérison</li>
+        <li>🙏 Prière pour la famille</li>
+        <li>🙏 Prière de délivrance</li>
+        <li>🙏 Prière pour la sagesse</li>
+      </ul>
+    </section>
+
+    <!-- Enseignements -->
+    <section id="teachings" class="section hidden">
+      <h2 class="text-2xl font-bold mb-4">Enseignements bibliques</h2>
+      <p class="mb-2">📖 Découvrez des messages inspirés de la Parole de Dieu :</p>
+      <div class="space-y-2">
+        <p>✨ L’importance de la prière dans la vie chrétienne</p>
+        <p>✨ La foi qui déplace les montagnes</p>
+        <p>✨ Vivre dans la sanctification</p>
+      </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section id="testimonies" class="section hidden">
+      <h2 class="text-2xl font-bold mb-4">Témoignages</h2>
+      <p class="mb-2">🎤 Témoignages de ceux qui ont expérimenté la puissance de Dieu :</p>
+      <blockquote class="border-l-4 border-blue-500 pl-4 italic">"Dieu a transformé ma vie en réponse à la prière."</blockquote>
+      <blockquote class="border-l-4 border-blue-500 pl-4 italic">"Par la foi, j’ai reçu la guérison et la paix intérieure."</blockquote>
+    </section>
+
+    <!-- Ouvrages -->
+    <section id="books" class="section hidden">
+      <h2 class="text-2xl font-bold mb-4">Ouvrages bibliques</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="p-4 bg-white rounded-lg shadow">
+          <h3 class="text-lg font-bold">Livre 1 : La Puissance de la Prière</h3>
+          <p class="mb-2">Un guide pratique pour approfondir votre vie de prière.</p>
+          <form action="https://www.paypal.com/paypalme/toncompte" method="post" target="_blank">
+            <button type="submit"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Acheter & Télécharger</button>
+          </form>
+        </div>
+        <div class="p-4 bg-white rounded-lg shadow">
+          <h3 class="text-lg font-bold">Livre 2 : Marcher dans la Foi</h3>
+          <p class="mb-2">Découvrez comment grandir dans la foi chrétienne au quotidien.</p>
+          <form action="https://www.paypal.com/paypalme/toncompte" method="post" target="_blank">
+            <button type="submit"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Acheter & Télécharger</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-100 text-center p-4 mt-6">
+    <p>&copy; 2025 La Chambre Haute de Prière | Tous droits réservés</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const buttons = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".section");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        sections.forEach(sec => sec.classList.add("hidden"));
+        buttons.forEach(b => b.classList.remove("active"));
+
+        document.getElementById(btn.dataset.section).classList.remove("hidden");
+        btn.classList.add("active");
+      });
+    });
+  </script>
+</body>
+
+</html>

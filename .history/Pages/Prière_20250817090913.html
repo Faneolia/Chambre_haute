@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Chambre Haute - Prières</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gold-accent {
+            color: #d4af37;
+        }
+        .prayer-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1502675135487-e971002a6adb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .verse-card {
+            transition: all 0.3s ease;
+        }
+        .verse-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .prayer-text {
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+        .prayer-section {
+            scroll-margin-top: 100px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <img src="" alt="Logo" class="h-10 w-10 rounded-full">
+                    <span class="text-xl font-bold text-blue-900">La Chambre Haute de prières</span>
+                </div>
+                
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-800 transition">Accueil</a>
+                    <a href="#" class="text-blue-800 font-medium border-b-2 border-blue-800">Prières</a>
+                    <a href="enseignements.html" class="text-gray-600 hover:text-blue-800 transition">Enseignements</a>
+                    <a href="temoignages.html" class="text-gray-600 hover:text-blue-800 transition">Témoignages</a>
+                    <a href="ouvrages.html" class="text-gray-600 hover:text-blue-800 transition">Ouvrages</a>
+                </nav>
+                
+                <!-- Bouton Menu Mobile -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-600 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-800 transition py-2">Accueil</a>
+                    <a href="#" class="text-blue-800 font-medium py-2">Prières</a>
+                    <a href="enseignements.html" class="text-gray-600 hover:text-blue-800 transition py-2">Enseignements</a>
+                    <a href="temoignages.html" class="text-gray-600 hover:text-blue-800 transition py-2">Témoignages</a>
+                    <a href="ouvrages.html" class="text-gray-600 hover:text-blue-800 transition py-2">Ouvrages</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="prayer-bg py-20 md:py-32 relative">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in">
+                    <span class="gold-accent">Prière</span> et Communion avec Dieu
+                </h1>
+                <p class="text-xl text-gray-200 mb-8 leading-relaxed animate-fade-in" style="animation-delay: 0.2s;">
+                    "Ne vous inquiétez de rien; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces." (Philippiens 4:6)
+                </p>
+                <div class="animate-fade-in" style="animation-delay: 0.4s;">
+                    <a href="#prayer-types" class="inline-block bg-blue-700 hover:bg-blue-800 text-white px-8 py-3 rounded-lg font-medium transition shadow-lg">
+                        Explorer les prières <i class="fas fa-arrow-down ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Versets sur la prière -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">La <span class="gold-accent">Puissance</span> de la Prière</h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Des versets bibliques pour fortifier votre vie de prière</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Verset 1 -->
+                <div class="verse-card bg-white rounded-xl shadow-md p-6 hover:shadow-xl">
+                    <div class="bg-blue-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <i class="fas fa-bible text-blue-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">1 Thessaloniciens 5:17</h3>
+                    <p class="text-gray-600 italic mb-4">"Priez sans cesse."</p>
+                    <p class="text-gray-500">La prière n'est pas un événement occasionnel mais une attitude constante de communion avec Dieu.</p>
+                </div>
+                
+                <!-- Verset 2 -->
+                <div class="verse-card bg-white rounded-xl shadow-md p-6 hover:shadow-xl">
+                    <div class="bg-blue-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <i class="fas fa-bible text-blue-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">Matthieu 21:22</h3>
+                    <p class="text-gray-600 italic mb-4">"Tout ce que vous demanderez avec foi par la prière, vous le recevrez."</p>
+                    <p class="text-gray-500">La foi est la clé qui ouvre les trésors des réponses divines à nos prières.</p>
+                </div>
+                
+                <!-- Verset 3 -->
+                <div class="verse-card bg-white rounded-xl shadow-md p-6 hover:shadow-xl">
+                    <div class="bg-blue-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <i class="fas fa-bible text-blue-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">Jacques 5:16</h3>
+                    <p class="text-gray-600 italic mb-4">"La prière fervente du juste a une grande efficacité."</p>
+                    <p class="text-gray-500">La prière n'est pas une simple formalité mais une puissance qui produit des résultats.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types de prières -->
+    <section id="prayer-types" class="py-16 bg-gray-50 prayer-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Nos <span class="gold-accent">Prières</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Des prières pour chaque situation de votre vie, inspirées par la Parole de Dieu.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Prière 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 hover:shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-blue-100 to-blue-200 flex items-center justify-center">
+                        <i class="fas fa-heart text-5xl text-blue-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prière pour la famille</h3>
+                        <p class="text-gray-600 mb-4">Une prière pour protéger, unir et bénir votre foyer selon la volonté de Dieu.</p>
+                        <a href="#family-prayer" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Prière 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 hover:shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-green-100 to-green-200 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-5xl text-green-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prière de protection</h3>
+                        <p class="text-gray-600 mb-4">Invoquez la protection divine sur votre vie et vos proches contre tout danger.</p>
+                        <a href="#protection-prayer" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Prière 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 hover:shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-purple-100 to-purple-200 flex items-center justify-center">
+                        <i class="fas fa-hands-praying text-5xl text-purple-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prière de guérison</h3>
+                        <p class="text-gray-600 mb-4">Confiez vos besoins de santé au Seigneur qui guérit toutes tes maladies.</p>
+                        <a href="#healing-prayer" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Prière 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 hover:shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-yellow-100 to-yellow-200 flex items-center justify-center">
+                        <i class="fas fa-hand-holding-usd text-5xl text-yellow-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prière pour les besoins financiers</h3>
+                        <p class="text-gray-600 mb-4">Remettez vos préoccupations matérielles entre les mains du Pourvoyeur.</p>
+                        <a href="#financial-prayer" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Prière 5 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 hover:shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-red-100 to-red-200 flex items-center justify-center">
+                        <i class="fas fa-peace text-5xl text-red-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prière pour la paix intérieure</h3>
+                        <p class="text-gray-600 mb-4">Trouvez le calme et la sérénité en Christ au milieu des tempêtes.</p>
+                        <a href="#peace-prayer" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Prière 6 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 hover:shadow-lg">
+                    <div class="h-48 bg-gradient-to-r from-indigo-100 to-indigo-200 flex items-center justify-center">
+                        <i class="fas fa-lightbulb text-5xl text-indigo-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prière pour la sagesse</h3>
+                        <p class="text-gray-600 mb-4">Demandez à Dieu la sagesse pour prendre les bonnes décisions.</p>
+                        <a href="#wisdom-prayer" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prières complètes -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <!-- Prière pour la famille -->
+            <div id="family-prayer" class="mb-20 prayer-section">
+                <div class="flex flex-col md:flex-row items-start mb-8">
+                    <div class="bg-blue-100 p-4 rounded-full mr-6 mb-4 md:mb-0">
+                        <i class="fas fa-heart text-3xl text-blue-700"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-2">Prière pour la famille</h2>
+                        <p class="text-gray-600">"Si l'Éternel ne bâtit la maison, ceux qui la bâtissent travaillent en vain." (Psaume 127:1)</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 md:p-8">
+                    <div class="prayer-text text-gray-700 mb-6">
+                        <p class="mb-4">Père céleste, je viens devant Toi au nom de Jésus, pour te présenter ma famille.</p>
+                        <p class="mb-4">Je te remercie pour le don précieux de la famille que tu m'as accordé. Merci pour chaque membre, avec ses particularités et ses dons.</p>
+                        <p class="mb-4">Seigneur, je prie que tu sois le fondement de notre foyer. Établis ta présence au centre de nos vies et de nos relations. Que ton amour, ta paix et ta sagesse règnent dans notre maison.</p>
+                        <p class="mb-4">Protège-nous contre toute division, toute influence négative et toute attaque de l'ennemi. Fortifie les liens entre nous et aide-nous à nous pardonner mutuellement comme Christ nous a pardonné.</p>
+                        <p class="mb-4">Bénis nos conversations, nos temps ensemble et nos projets. Donne-nous la grâce de t'honorer dans notre façon de vivre et d'interagir.</p>
+                        <p class="mb-4">Je déclare que ma famille est une famille qui craint l'Éternel, qui marche dans l'obéissance à ta Parole et qui porte du fruit pour ton royaume.</p>
+                        <p>Au nom puissant de Jésus, Amen.</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="copyToClipboard(this)" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-copy mr-2"></i> Copier
+                        </button>
+                        <button onclick="sharePrayer('Prière pour la famille', window.location.href + '#family-prayer')" class="bg-green-100 hover:bg-green-200 text-green-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-share-alt mr-2"></i> Partager
+                        </button>
+                        <button onclick="savePrayer('family-prayer')" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-bookmark mr-2"></i> Sauvegarder
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Prière de protection -->
+            <div id="protection-prayer" class="mb-20 prayer-section">
+                <div class="flex flex-col md:flex-row items-start mb-8">
+                    <div class="bg-green-100 p-4 rounded-full mr-6 mb-4 md:mb-0">
+                        <i class="fas fa-shield-alt text-3xl text-green-700"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-2">Prière de protection</h2>
+                        <p class="text-gray-600">"L'Éternel te gardera de tout mal, il gardera ton âme." (Psaume 121:7)</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 md:p-8">
+                    <div class="prayer-text text-gray-700 mb-6">
+                        <p class="mb-4">Père tout-puissant, je me réfugie sous l'ombre de tes ailes puissantes.</p>
+                        <p class="mb-4">Je déclare que tu es mon refuge et ma forteresse, mon Dieu en qui je me confie. Par le sang de Jésus versé à la croix, je réclame ta protection divine sur ma vie, sur ma famille et sur tout ce qui m'appartient.</p>
+                        <p class="mb-4">Seigneur, entoure-moi de ton bouclier contre toute attaque visible et invisible. Protège-moi contre les accidents, les maladies, les pièges de l'ennemi et toute forme de mal.</p>
+                        <p class="mb-4">Je décrète que les anges que tu as chargés de me garder dans toutes mes voies sont à l'œuvre pour ma protection. Aucun mal ne me touchera, aucune arme forgée contre moi ne prospérera.</p>
+                        <p class="mb-4">Je rejette toute peur et toute anxiété, car tu m'as donné un esprit de puissance, d'amour et de sagesse. Je mets ma confiance en toi seul, ô Dieu de ma délivrance.</p>
+                        <p>Merci Père pour ta protection constante. Au nom de Jésus, Amen.</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="copyToClipboard(this)" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-copy mr-2"></i> Copier
+                        </button>
+                        <button onclick="sharePrayer('Prière de protection', window.location.href + '#protection-prayer')" class="bg-green-100 hover:bg-green-200 text-green-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-share-alt mr-2"></i> Partager
+                        </button>
+                        <button onclick="savePrayer('protection-prayer')" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-bookmark mr-2"></i> Sauvegarder
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Prière de guérison -->
+            <div id="healing-prayer" class="mb-20 prayer-section">
+                <div class="flex flex-col md:flex-row items-start mb-8">
+                    <div class="bg-purple-100 p-4 rounded-full mr-6 mb-4 md:mb-0">
+                        <i class="fas fa-hands-praying text-3xl text-purple-700"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-2">Prière de guérison</h2>
+                        <p class="text-gray-600">"C'est lui qui pardonne toutes tes iniquités, qui guérit toutes tes maladies." (Psaume 103:3)</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6 md:p-8">
+                    <div class="prayer-text text-gray-700 mb-6">
+                        <p class="mb-4">Seigneur Jésus, je viens devant toi avec confiance, sachant que tu es le même hier, aujourd'hui et éternellement.</p>
+                        <p class="mb-4">Tu as porté mes maladies et mes douleurs à la croix, et par tes meurtrissures je suis guéri. Aujourd'hui, je réclame cette promesse pour ma vie.</p>
+                        <p class="mb-4">Je dépose devant toi ma condition physique [mentionner si besoin]. Je rejette toute infirmité et je déclare que ton pouvoir guérisseur agit en moi maintenant.</p>
+                        <p class="mb-4">Purifie mon corps, renouvelle ma force, restaure chaque cellule et chaque organe selon ta parfaite volonté. Donne sagesse aux médecins et aux traitements si nécessaire.</p>
+                        <p class="mb-4">Je résiste à toute attaque de l'ennemi contre ma santé et je déclare que je suis un temple du Saint-Esprit, racheté et sanctifié par Christ.</p>
+                        <p class="mb-4">Merci Père pour ta fidélité et ta compassion. Que mon corps glorifie ton nom par la santé et la force que tu me donnes.</p>
+                        <p>Au nom puissant de Jésus, Amen.</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="copyToClipboard(this)" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-copy mr-2"></i> Copier
+                        </button>
+                        <button onclick="sharePrayer('Prière de guérison', window.location.href + '#healing-prayer')" class="bg-green-100 hover:bg-green-200 text-green-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-share-alt mr-2"></i> Partager
+                        </button>
+                        <button onclick="savePrayer('healing-prayer')" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-4 py-2 rounded-lg transition flex items-center">
+                            <i class="fas fa-bookmark mr-2"></i> Sauvegarder
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Plus de prières seraient ajoutées ici avec la même structure -->
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center text-blue-700 font-medium">
+                    Voir plus de prières <i class="fas fa-chevron-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guide de prière -->
+    <section class="py-16 bg-blue-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-6">Guide pour une <span class="gold-accent">vie de prière</span> efficace</h2>
+                    <p class="text-xl opacity-90">Quelques principes bibliques pour approfondir votre communion avec Dieu</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Conseil 1 -->
+                    <div class="bg-blue-900 bg-opacity-50 rounded-xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-700 text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Persévérance</h3>
+                        </div>
+                        <p class="opacity-90">"Persévérez dans la prière, veillez-y avec actions de grâces." (Colossiens 4:2). La prière est un marathon, pas un sprint. Établissez des temps réguliers de communion avec Dieu.</p>
+                    </div>
+                    
+                    <!-- Conseil 2 -->
+                    <div class="bg-blue-900 bg-opacity-50 rounded-xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-700 text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Authenticité</h3>
+                        </div>
+                        <p class="opacity-90">"Approchons-nous donc avec un cœur sincère, dans la plénitude de la foi." (Hébreux 10:22). Dieu désire une relation vraie, pas des formules répétées mécaniquement.</p>
+                    </div>
+                    
+                    <!-- Conseil 3 -->
+                    <div class="bg-blue-900 bg-opacity-50 rounded-xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-700 text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-bible"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Fondée sur la Parole</h3>
+                        </div>
+                        <p class="opacity-90">"Si vous demeurez en moi, et que mes paroles demeurent en vous, demandez ce que vous voudrez, et cela vous sera accordé." (Jean 15:7). Une prière selon la volonté de Dieu trouve toujours une réponse.</p>
+                    </div>
+                    
+                    <!-- Conseil 4 -->
+                    <div class="bg-blue-900 bg-opacity-50 rounded-xl p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-700 text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-hands-praying"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Actions de grâces</h3>
+                        </div>
+                        <p class="opacity-90">"Ne vous inquiétez de rien; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces." (Philippiens 4:6). La gratitude ouvre les portes des bénédictions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-8 md:p-12 text-center">
+                <h2 class="text-2xl font-bold text-blue-900 mb-4">Recevez une prière chaque semaine</h2>
+                <p class="text-gray-600 mb-6">Abonnez-vous à notre newsletter pour recevoir des prières puissantes, des versets encourageants et des ressources spirituelles directement dans votre boîte email.</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Votre adresse email" class="flex-grow px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" class="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-medium transition whitespace-nowrap">
+                        S'abonner <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+                <p class="text-sm text-gray-500 mt-4">Nous ne partagerons jamais votre email. Désabonnez-vous à tout moment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="logo.jpg" alt="Logo" class="h-10 w-10 rounded-full">
+                        <h3 class="text-xl font-bold">La Chambre Haute de prières</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        Un lieu de communion fraternelle et de prière fervente pour l'édification du Corps de Christ.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Prières</a></li>
+                        <li><a href="temoignages.html" class="text-gray-400 hover:text-white transition">Témoignages</a></li>
+                        <li><a href="enseignements.html" class="text-gray-400 hover:text-white transition">Enseignements</a></li>
+                        <li><a href="ouvrages.html" class="text-gray-400 hover:text-white transition">Ouvrages</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400"><i class="fas fa-envelope mr-2"></i> chambrehautedepriere@gmail.com</li>
+                        <li class="flex items-center text-gray-400"><i class="fas fa-phone mr-2"></i> +225 0503481230 / 0710005108</li>
+                        <li class="flex items-center text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i> Abidjan, Côte d'Ivoire</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Réseaux sociaux</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-500 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    
+                    <h4 class="font-bold text-lg mt-6 mb-4">Rejoignez-nous</h4>
+                    <a href="https://chat.whatsapp.com/LjKDNyhPO4357CHTVKxxoa?mode=ac_t" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm">
+                        <i class="fab fa-whatsapp mr-2"></i> Groupe WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>© 2025 La Chambre Haute de Prières by Graphik Touch. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton retour en haut -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-700 text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Fonctionnalités pour les prières
+        function copyToClipboard(button) {
+            const prayerSection = button.closest('.prayer-section');
+            const prayerText = prayerSection.querySelector('.prayer-text').innerText;
+            
+            navigator.clipboard.writeText(prayerText).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check mr-2"></i> Copié!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+        
+        function sharePrayer(title, url) {
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: 'Découvrez cette belle prière sur La Chambre Haute',
+                    url: url
+                }).catch(err => {
+                    console.log('Erreur de partage:', err);
+                    fallbackShare(url);
+                });
+            } else {
+                fallbackShare(url);
+            }
+        }
+        
+        function fallbackShare(url) {
+            // Solution de repli pour les navigateurs qui ne supportent pas l'API Web Share
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            alert('Lien copié dans le presse-papiers! Vous pouvez maintenant le partager.');
+        }
+        
+        function savePrayer(prayerId) {
+            // Sauvegarde dans localStorage
+            let savedPrayers = JSON.parse(localStorage.getItem('savedPrayers') || '[]');
+            if (!savedPrayers.includes(prayerId)) {
+                savedPrayers.push(prayerId);
+                localStorage.setItem('savedPrayers', JSON.stringify(savedPrayers));
+                
+                // Feedback visuel
+                const button = document.querySelector(`[onclick="savePrayer('${prayerId}')"]`);
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check mr-2"></i> Sauvegardé!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            } else {
+                alert('Cette prière est déjà sauvegardée dans vos favoris.');
+            }
+        }
+        
+        // Bouton retour en haut
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.getElementById('back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Menu mobile
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Animation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier les prières sauvegardées
+            const savedPrayers = JSON.parse(localStorage.getItem('savedPrayers') || '[]');
+            savedPrayers.forEach(prayerId => {
+                const button = document.querySelector(`[onclick="savePrayer('${prayerId}')"]`);
+                if (button) {
+                    button.innerHTML = '<i class="fas fa-bookmark mr-2"></i> Sauvegardé';
+                    button.classList.remove('bg-purple-100', 'text-purple-800');
+                    button.classList.add('bg-purple-200', 'text-purple-900');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

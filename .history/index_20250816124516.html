@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Chambre Haute de Prière</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+          <img src="logo.jpg" class="logo" aria-hidden="true"></img>
+                <h1 class="title-font text-xl md:text-2xl font-bold text-blue-900">La Chambre Haute <span class="gold-accent">de Prières</span></h1>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden text-blue-800">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+          <a class="cta" href="#accueil" data-link>Accueil</a>
+          <a class="tab" role="tab" aria-controls="prières" href="./Pages/Prière.html" data-link>Prières</a>
+          <a class="tab" role="tab" aria-controls="temoignages" href="./Pages/temoignages.html" data-link>Témoignages</a>
+          <a class="tab" role="tab" aria-controls="enseignements" href="./Pages/enseignements.html" data-link>Enseignements</a>
+          <a class="tab" role="tab" aria-controls="ouvrages" href="./Pages/ouvrages.html" data-link>Ouvrages</a>
+            </nav>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                      <a class="cta" href="#accueil" data-link>Accueil</a>
+          <a class="tab" role="tab" aria-controls="prières" href="./Pages/Prière.html" data-link>Prières</a>
+          <a class="tab" role="tab" aria-controls="temoignages" href="./Pages/temoignages.html" data-link>Témoignages</a>
+          <a class="tab" role="tab" aria-controls="enseignements" href="./Pages/enseignements.html" data-link>Enseignements</a>
+          <a class="tab" role="tab" aria-controls="ouvrages" href="./Pages/ouvrages.html" data-link>Ouvrages</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-gradient py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="title-font text-3xl md:text-5xl font-bold text-blue-900 mb-6">Bienvenue dans <span class="gold-accent">La Chambre Haute</span></h2>
+                <p class="text-lg md:text-xl text-gray-700 mb-8 leading-relaxed">
+                    "Tous d'un commun accord persévéraient dans la prière avec les femmes, et Marie, mère de Jésus, et avec les frères de Jésus." (Actes 1:14)
+                </p>
+                <p class="text-gray-600 mb-8">
+                    Ce lieu virtuel est dédié à la communion fraternelle, à la prière fervente et à l'édification mutuelle. 
+                    Puissiez-vous y trouver réconfort, inspiration et profonde communion avec Dieu.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prières Section -->
+    <section id="prieres" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl font-bold text-blue-900 mb-4">Nos <span class="gold-accent">Prières</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Trouvez des prières pour chaque situation de votre vie, inspirées par la Parole de Dieu.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Prière 1 -->
+                <div class="prayer-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-heart text-blue-700"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prières pour la famille</h3>
+                        <p class="text-gray-600 mb-4">Une prière pour protéger, unir et bénir votre foyer selon la volonté de Dieu.</p>
+                        <a href="priere-famille.html" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Prière 2 -->
+                <div class="prayer-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-shield-alt text-blue-700"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prières de protection</h3>
+                        <p class="text-gray-600 mb-4">Invoquez la protection divine sur votre vie et vos proches.</p>
+                        <a href="priere-protection.html" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+<!-- Prière 3 -->
+                <div class="prayer-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-hands-praying text-blue-700"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Prière de guérison</h3>
+                        <p class="text-gray-600 mb-4">Confiez vos besoins de santé au Seigneur qui guérit toutes tes maladies.</p>
+                        <a href="priere-guerison.html" class="text-blue-700 font-medium flex items-center">
+                            Lire la prière <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>            </div>
+            
+            <div class="text-center mt-12">
+                <a href="Pages/Prière.html" class="inline-flex items-center text-blue-700 font-medium">
+                    Voir toutes les prières <i class="fas fa-chevron-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages Section -->
+    <section id="temoignages" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl font-bold text-blue-900 mb-4">Témoignages <span class="gold-accent">édifiants</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Découvrez comment Dieu agit puissamment dans la vie de ceux qui lui font confiance.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Témoignage 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-blue-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-blue-900">Marie MOUSSAVOU</h4>
+                                <p class="text-sm text-gray-500">Libreville, Gabon</p>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Guérison miraculeuse</h3>
+                        <p class="text-gray-600 mb-4">
+                            "Après des mois de souffrance et de diagnostics alarmants, j'ai été complètement guérie lors d'une nuit de prière intense. Les médecins n'ont pu que constater la disparition totale de la maladie..."
+                        </p>
+                        
+                    </div>
+                </div>
+                
+                <!-- Témoignage 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-blue-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-blue-900">Jean P.</h4>
+                                <p class="text-sm text-gray-500">Lyon, France</p>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">Restauré après la tempête</h3>
+                        <p class="text-gray-600 mb-4">
+                            "Après avoir tout perdu dans un incendie, Dieu a miraculeusement pourvu à tous nos besoins. Non seulement nous avons retrouvé un toit, mais notre foi en a été décuplée..."
+                        </p>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="temoignages.html" class="inline-flex items-center text-blue-700 font-medium">
+                    Voir plus de témoignages <i class="fas fa-chevron-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enseignements Section -->
+    <section id="enseignements" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl font-bold text-blue-900 mb-4">Enseignements <span class="gold-accent">bibliques</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Approfondissez votre foi à travers des méditations et études bibliques.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Enseignement 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-bible text-5xl text-blue-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <span>Méditation</span>
+                            <span class="mx-2">•</span>
+                            <span>15 min de lecture</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">La puissance de la prière persévérante</h3>
+                        <p class="text-gray-600 mb-4">
+                            Découvrez comment la persévérance dans la prière peut déplacer des montagnes dans votre vie spirituelle et pratique.
+                        </p>
+                        <a href="enseignement-priere.html" class="text-blue-700 font-medium flex items-center">
+                            Lire l'article <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="enseignements.html" class="inline-flex items-center text-blue-700 font-medium">
+                    Voir tous les enseignements <i class="fas fa-chevron-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+       <!-- Ouvrages Section -->
+
+ <section id="ouvrages" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="title-font text-3xl font-bold text-blue-900 mb-4">Bibliothèque <span class="gold-accent">spirituelle</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Des ressources pour approfondir votre marche avec Dieu.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Ouvrage 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="h-48 bg-blue-100 flex items-center justify-center">
+                        <i class="fas fa-book-open text-5xl text-blue-700"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <span>Livre numérique</span>
+                            <span class="mx-2">•</span>
+                            <span>Gratuit</span>
+                        </div>
+                         <h3 class="text-xl font-bold text-blue-900 mb-3">La Prière qui perce les cieux</h3>
+                        <p class="text-gray-600 mb-4">
+                            Un guide pratique pour une vie de prière efficace, avec des exemples bibliques et des conseils pratiques.
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="livre-priere.pdf" class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-medium transition text-sm inline-flex items-center">
+                                <i class="fas fa-download mr-2"></i> Télécharger
+                            </button>
+                            <a href="lecture-en-ligne.html" class="bg-white hover:bg-gray-100 text-blue-800 border border-blue-200 px-4 py-2 rounded-lg font-medium transition text-sm inline-flex items-center">
+                                <i class="fas fa-book-open mr-2"></i> Lire en ligne
+                            </button>
+                
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="enseignements.html" class="inline-flex items-center text-blue-700 font-medium">
+                    Voir tous les enseignements <i class="fas fa-chevron-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-blue-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="title-font text-3xl font-bold mb-6">Recevez nos méditations</h2>
+                <p class="text-lg mb-8 leading-relaxed">
+                    Abonnez-vous à notre newsletter pour recevoir chaque semaine une prière, un enseignement et des ressources spirituelles directement dans votre boîte email.
+                </p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Votre adresse email" class="flex-grow px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition shadow-md whitespace-nowrap">
+                        S'abonner
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+          <img src="logo.jpg" class="logo" aria-hidden="true"></img>
+                        <h3 class="title-font text-xl font-bold">La Chambre Haute</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        Un lieu de communion fraternelle et de prière fervente pour l'édification du Corps de Christ.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#accueil" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#prieres" class="text-gray-400 hover:text-white transition">Prières</a></li>
+                        <li><a href="#temoignages" class="text-gray-400 hover:text-white transition">Témoignages</a></li>
+                        <li><a href="#enseignements" class="text-gray-400 hover:text-white transition">Enseignements</a></li>
+                        <li><a href="#ouvrages" class="text-gray-400 hover:text-white transition">Ouvrages</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400"><i class="fas fa-envelope mr-2"></i> contact@lachambrehautedepriere.fr</li>
+                        <li class="flex items-center text-gray-400"><i class="fas fa-phone mr-2"></i> +33 6 12 34 56 78</li>
+                        <li class="flex items-center text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i> Paris, France</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Réseaux sociaux</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-500 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>© 2023 La Chambre Haute de Prières. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/33612345678" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full font-medium transition shadow-lg flex items-center">
+            <i class="fab fa-whatsapp text-2xl mr-2"></i>
+            Rejoindre le groupe de prières
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

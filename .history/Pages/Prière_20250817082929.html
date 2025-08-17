@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prières</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .active-link {
+            font-weight: bold;
+            color: #1D4ED8; /* bleu vif */
+            border-bottom: 2px solid #1D4ED8; /* souligne le lien */
+        }
+        nav a {
+            color: #6B7280; /* texte gris pour navbar */
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #374151; /* gris plus foncé au survol */
+        }
+        .logo {
+            height: 40px;
+            width: 40px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Navbar placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Page Title -->
+    <header class="bg-blue-600 text-white p-4">
+        <h1 class="text-2xl font-bold text-center">Prières</h1>
+    </header>
+
+    <!-- Filtres -->
+    <div class="p-4 flex gap-2 justify-center">
+        <button class="bg-gray-300 px-3 py-2 rounded hover:bg-gray-400" onclick="setFilter('all')">Toutes</button>
+        <button class="bg-blue-300 text-white px-3 py-2 rounded hover:bg-blue-400" onclick="setFilter('non-lus')">Non lues</button>
+        <button class="bg-green-300 text-white px-3 py-2 rounded hover:bg-green-400" onclick="setFilter('non-telecharges')">Non téléchargées</button>
+    </div>
+
+    <!-- Container des prières -->
+    <main class="p-4">
+        <div id="prieres-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <!-- Modale lecture en ligne -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg w-11/12 md:w-2/3 lg:w-1/2 p-4 relative">
+            <button onclick="closeModal()" class="absolute top-2 right-2 text-red-500 text-xl">&times;</button>
+            <iframe id="iframe-view" src="" class="w-full h-96 rounded"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const prieres = [
+            { titre: "Prière du matin", contenu: "Commencez la journée avec force et bénédiction.", fichier: "priere_matin.pdf" },
+            { titre: "Prière du soir", contenu: "Remettez votre nuit entre les mains de Dieu.", fichier: "priere_soir.pdf" },
+            { titre: "Prière pour la guérison", contenu: "Demandez la guérison physique et spirituelle.", fichier: "priere_guerison.pdf" },
+            { titre: "Prière pour la famille", contenu: "Protégez et bénissez votre foyer.", fichier: "priere_famille.pdf" },
+            { titre: "Prière pour la paix", contenu: "Invoquez la paix de Dieu dans votre vie et dans le monde.", fichier: "priere_paix.pdf" },
+            { titre: "Prière de reconnaissance", contenu: "Exprimez votre gratitude à Dieu.", fichier: "priere_reconnaissance.pdf" }
+        ];
+
+        let currentFilter = 'all';
+
+        function loadPrieres() {
+            const listContainer = document.getElementById("prieres-list");
+            listContainer.innerHTML = "";
+
+            prieres.forEach(priere => {
+                const isDownloaded = localStorage.getItem("downloaded_" + priere.fichier) === "true";
+                const isRead = localStorage.getItem("read_" + priere.fichier) === "true";
+
+                if (currentFilter === 'non-lus' && isRead) return;
+                if (currentFilter === 'non-telecharges' && isDownloaded) return;
+
+                const card = document.createElement("div");
+                card.className = "bg-white p-4 rounded shadow hover:shadow-lg transition duration-300 relative";
+
+                const badges = `
+                    <div class="absolute top-2 right-2 flex gap-1">
+                        ${isRead ? '<span class="bg-blue-500 text-white text-xs px-2 py-1 rounded">Lue</span>' : ''}
+                        ${isDownloaded ? '<span class="bg-green-500 text-white text-xs px-2 py-1 rounded">Téléchargée</span>' : ''}
+                    </div>
+                `;
+
+                card.innerHTML = `
+                    ${badges}
+                    <h3 class="text-xl font-bold mb-2 text-blue-700">${priere.titre}</h3>
+                    <p class="text-gray-700 mb-4">${priere.contenu}</p>
+                    <div class="flex gap-2">
+                        <button class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 transition"
+                                onclick="openModal('${priere.fichier}', this)">
+                            ${isRead ? "Lue" : "Lire en ligne"}
+                        </button>
+                        <button class="bg-green-600 text-white px-3 py-2 rounded hover:bg-green-700 transition"
+                                onclick="downloadPriere('${priere.fichier}', this)">
+                            ${isDownloaded ? "Téléchargée" : "Télécharger"}
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function downloadPriere(fichier, btn) {
+            const link = document.createElement('a');
+            link.href = "pdfs/" + fichier;
+            link.download = fichier;
+            link.click();
+            localStorage.setItem("downloaded_" + fichier, "true");
+            btn.textContent = "Téléchargée";
+            btn.disabled = true;
+            loadPrieres();
+        }
+
+        function openModal(fichier, btn) {
+            const modal = document.getElementById("modal");
+            const iframe = document.getElementById("iframe-view");
+            iframe.src = "pdfs/" + fichier;
+            modal.classList.remove("hidden");
+            localStorage.setItem("read_" + fichier, "true");
+            if (btn) btn.textContent = "Lue";
+            loadPrieres();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("modal");
+            const iframe = document.getElementById("iframe-view");
+            iframe.src = "";
+            modal.classList.add("hidden");
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            loadPrieres();
+        }
+
+        // Charger navbar depuis la racine
+        fetch('/navbar.html')
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById('navbar-placeholder').innerHTML = data;
+
+            const mobileBtn = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            
+
+            loadPrieres();
+        })
+        .catch(err => console.error('Erreur chargement navbar :', err));
+    </script>
+</body>
+</html>

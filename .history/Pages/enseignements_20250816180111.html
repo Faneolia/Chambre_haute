@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enseignements - La Chambre Haute de Prière</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+        .filter-btn.active {
+            background-color: #1d4ed8;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-blue-700 text-white p-4 text-center font-bold text-xl">
+        Enseignements
+    </header>
+
+    <main class="p-4 max-w-3xl mx-auto">
+        <!-- Filtres par catégorie -->
+        <div class="flex gap-2 mb-4 flex-wrap" id="filter-buttons">
+            <button class="filter-btn bg-gray-200 px-3 py-1 rounded" data-category="all">Tous</button>
+            <button class="filter-btn bg-gray-200 px-3 py-1 rounded" data-category="priere">Prière</button>
+            <button class="filter-btn bg-gray-200 px-3 py-1 rounded" data-category="foi">Foi</button>
+            <button class="filter-btn bg-gray-200 px-3 py-1 rounded" data-category="liberation">Libération</button>
+            <button class="filter-btn bg-gray-200 px-3 py-1 rounded" data-category="sagesse">Sagesse</button>
+        </div>
+
+        <div id="enseignements-list" class="grid gap-4">
+            <!-- Les enseignements seront injectés ici -->
+        </div>
+    </main>
+
+    <!-- Modal lecture -->
+    <div id="modal-lecture" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg max-w-lg w-full relative">
+            <h3 id="modal-title" class="text-xl font-bold mb-2"></h3>
+            <p id="modal-content" class="text-gray-800"></p>
+            <button onclick="closeModal()" class="absolute top-2 right-2 text-red-500 font-bold text-lg">&times;</button>
+        </div>
+    </div>
+
+    <script>
+        const enseignements = [
+            { titre: "La Puissance de la Prière", contenu: "La prière est une arme puissante...", categorie: "priere" },
+            { titre: "La Foi au Quotidien", contenu: "La foi n'est pas seulement une croyance...", categorie: "foi" },
+            { titre: "Se Libérer des Chaînes", contenu: "Dieu veut nous libérer de tout ce qui nous empêche...", categorie: "liberation" },
+            { titre: "Le Chemin de la Sagesse", contenu: "La sagesse divine est accessible à tous...", categorie: "sagesse" },
+            { titre: "Prier avec Persévérance", contenu: "La persévérance dans la prière ouvre des portes...", categorie: "priere" },
+            { titre: "Foi et Actions", contenu: "La foi se manifeste par nos actions quotidiennes...", categorie: "foi" }
+        ];
+
+        const listContainer = document.getElementById("enseignements-list");
+
+        function displayEnseignements(filter = 'all') {
+            listContainer.innerHTML = '';
+            const filtered = filter === 'all' ? enseignements : enseignements.filter(e => e.categorie === filter);
+
+            filtered.forEach((ens, index) => {
+                const card = document.createElement("div");
+                card.className = "card bg-white p-4 rounded shadow cursor-pointer hover:shadow-lg";
+                card.innerHTML = `
+                    <h3 class="text-lg font-bold mb-2">${ens.titre}</h3>
+                    <p class="text-gray-700 mb-2">${ens.contenu.slice(0, 100)}...</p>
+                    <button class="bg-blue-700 text-white px-3 py-1 rounded" onclick="openModal(${index})">Lire la suite</button>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        // Filtres
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                displayEnseignements(btn.getAttribute("data-category"));
+            });
+        });
+
+        // Ouvrir modal
+        function openModal(index) {
+            const modal = document.getElementById("modal-lecture");
+            document.getElementById("modal-title").innerText = enseignements[index].titre;
+            document.getElementById("modal-content").innerText = enseignements[index].contenu;
+            modal.classList.remove("hidden");
+        }
+
+        // Fermer modal
+        function closeModal() {
+            document.getElementById("modal-lecture").classList.add("hidden");
+        }
+
+        // Afficher tous les enseignements au départ
+        displayEnseignements();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+// Prières par thème
+        const prayers = {
+            gratitude: {
+                title: "Prière de Gratitude",
+                content: "Seigneur, je Te remercie pour toutes Tes bénédictions. Merci pour ce nouveau jour, pour la santé, pour l'amour qui m'entoure...",
+                fullContent: `
+                    <h3>Prière de Gratitude</h3>
+                    <div class="detail-content">
+                        <p><strong>Seigneur, mon Dieu, je viens devant Toi avec un cœur reconnaissant.</strong></p>
+                        
+                        <p>Je Te remercie pour toutes Tes bénédictions visibles et invisibles. Merci pour ce nouveau jour que Tu m'accordes, pour le souffle de vie qui m'anime, pour la santé qui me permet de Te servir.</p>
+                        
+                        <p>Merci pour l'amour qui m'entoure : ma famille, mes amis, ma communauté. Merci pour Ton amour inconditionnel qui ne faillit jamais, même dans mes moments de doute.</p>
+                        
+                        <h3>Reconnaissance pour Tes dons</h3>
+                        <p>Père céleste, je Te remercie pour :</p>
+                        <p>• Le toit qui m'abrite et la nourriture qui me sustente<br>
+                        • Les opportunités de grandir et d'apprendre<br>
+                        • Les épreuves qui façonnent mon caractère<br>
+                        • Les joies simples du quotidien</p>
+                        
+                        <p>Aide-moi, Seigneur, à garder un cœur reconnaissant en toutes circonstances. Même dans les moments difficiles, aide-moi à voir Ta main bienveillante à l'œuvre.</p>
+                        
+                        <h3>Prière pour les autres</h3>
+                        <p>Je Te remercie aussi pour mes frères et sœurs dans le monde entier. Bénis ceux qui souffrent, console ceux qui pleurent, et donne l'espoir à ceux qui désespèrent.</p>
+                        
+                        <p>Que ma gratitude ne soit pas que des mots, mais qu'elle se traduise par des actes de service et d'amour envers mon prochain. Que ma reconnaissance soit un témoignage vivant de Ta bonté.</p>
+                        
+                        <p><strong>Au nom de Jésus-Christ, notre Sauveur, je Te dis merci. Amen.</strong></p>
+                    </div>
+                `
+            },
+            protection: {
+                title: "Prière de Protection",
+                content: "Père céleste, je Te demande Ta protection divine sur ma famille et moi...",
+                fullContent: `
+                    <h3>Prière de Protection Divine</h3>
+                    <div class="detail-content">
+                        <p><strong>Père céleste, refuge des affligés et force des faibles,</strong></p>
+                        
+                        <p>Je viens humblement devant Ton trône de grâce pour implorer Ta protection divine sur ma famille et moi. Tu es notre bouclier et notre forteresse, notre secours qui ne fait jamais défaut.</p>
+                        
+                        <h3>Protection physique et spirituelle</h3>
+                        <p>Seigneur, entoure-nous de Tes anges gardiens. Qu'ils dressent autour de nous un mur de protection contre tous les dangers visibles et invisibles. Protège nos corps, nos esprits et nos âmes.</p>
+                        
+                        <p>Préserve-nous des accidents, des maladies, des violences et de toute forme de mal. Que Ta lumière divine dissipe toutes les ténèbres qui voudraient s'approcher de nous.</p>
+                        
+                        <h3>Protection sur nos chemins</h3>
+                        <p>Veille sur nos allées et venues. Que Tes anges nous accompagnent dans tous nos déplacements. Protège nos foyers, nos lieux de travail, nos enfants à l'école.</p>
+                        
+                        <p>Garde notre famille unie dans l'amour et préserve-nous de toute division. Protège nos relations des conflits destructeurs et des malentendus.</p>
+                        
+                        <h3>Protection spirituelle</h3>
+                        <p>Revêts-nous de l'armure spirituelle dont parle Ta Parole. Protège nos pensées des influences négatives, nos cœurs du découragement, et nos esprits de la confusion.</p>
+                        
+                        <p>Que Ton Saint-Esprit soit notre guide et notre consolateur. Couvre-nous de Ton sang précieux, Jésus, et accorde-nous Ta paix qui surpasse toute intelligence.</p>
+                        
+                        <p><strong>Nous nous remettons entièrement entre Tes mains aimantes. Au nom puissant de Jésus-Christ. Amen.</strong></p>
+                    </div>
+                `
+            },
+            guerison: {
+                title: "Prière de Guérison",
+                content: "Seigneur Jésus, Toi qui as guéri les malades et consolé les affligés...",
+                fullContent: `
+                    <h3>Prière pour la Guérison</h3>
+                    <div class="detail-content">
+                        <p><strong>Seigneur Jésus-Christ, divin guérisseur,</strong></p>
+                        

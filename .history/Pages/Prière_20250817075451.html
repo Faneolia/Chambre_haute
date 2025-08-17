@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Chambre Haute de Prière</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Conteneur pour la navbar -->
+  <div id="navbar"></div>
+
+  <script>
+    // Définition du HTML de la navbar
+    const navbar = `
+      <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="flex justify-between items-center py-4">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+              <img src="logo.png" alt="Logo" class="h-10">
+              <span class="text-xl font-bold text-gray-800">La Chambre Haute de Prière</span>
+            </div>
+
+            <!-- Liens -->
+            <div class="hidden md:flex space-x-6">
+              <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600">Accueil</a>
+              <a href="prieres.html" class="nav-link text-gray-600 hover:text-blue-600">Prières</a>
+              <a href="temoignages.html" class="nav-link text-gray-600 hover:text-blue-600">Témoignages</a>
+              <a href="enseignements.html" class="nav-link text-gray-600 hover:text-blue-600">Enseignements</a>
+              <a href="ouvrages.html" class="nav-link text-gray-600 hover:text-blue-600">Ouvrages</a>
+              <a href="contact.html" class="nav-link text-gray-600 hover:text-blue-600">Contact</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    `;
+
+    // Injection de la navbar dans la div
+    document.getElementById("navbar").innerHTML = navbar;
+
+    // Ajout de la surbrillance sur la page active
+    const currentPage = window.location.pathname.split("/").pop();
+    document.querySelectorAll(".nav-link").forEach(link => {
+      if (link.getAttribute("href") === currentPage) {
+        link.classList.add("text-blue-600", "font-semibold", "border-b-2", "border-blue-600");
+      }
+    });
+  </script>
+
+  <div class="p-6">
+    <h1 class="text-2xl font-bold">Bienvenue</h1>
+    <p class="mt-2 text-gray-700">Contenu de la page...</p>
+  </div>
+
+</body>
+</html>

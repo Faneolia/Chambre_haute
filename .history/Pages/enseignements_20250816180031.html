@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enseignements - La Chambre Haute de Prière</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-blue-700 text-white p-4 text-center font-bold text-xl">
+        Enseignements
+    </header>
+
+    <main class="p-4 max-w-3xl mx-auto">
+        <div id="enseignements-list" class="grid gap-4">
+            <!-- Les enseignements seront injectés ici -->
+        </div>
+    </main>
+
+    <!-- Modal lecture -->
+    <div id="modal-lecture" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg max-w-lg w-full relative">
+            <h3 id="modal-title" class="text-xl font-bold mb-2"></h3>
+            <p id="modal-content" class="text-gray-800"></p>
+            <button onclick="closeModal()" class="absolute top-2 right-2 text-red-500 font-bold text-lg">&times;</button>
+        </div>
+    </div>
+
+    <script>
+        const enseignements = [
+            {
+                titre: "La Puissance de la Prière",
+                contenu: "La prière est une arme puissante que Dieu nous donne pour nous rapprocher de Lui et transformer notre vie. Un enseignement complet vous montre comment prier avec foi et persévérance..."
+            },
+            {
+                titre: "La Foi au Quotidien",
+                contenu: "La foi n'est pas seulement une croyance, mais une pratique quotidienne qui guide nos choix et nos actions. Découvrez comment la foi peut impacter positivement chaque aspect de votre vie..."
+            },
+            {
+                titre: "Se Libérer des Chaînes",
+                contenu: "Dieu veut nous libérer de tout ce qui nous empêche de marcher dans la plénitude. Cet enseignement explore les étapes pour reconnaître et vaincre les chaînes spirituelles..."
+            },
+            {
+                titre: "Le Chemin de la Sagesse",
+                contenu: "La sagesse divine est accessible à tous ceux qui cherchent Dieu. Apprenez comment discerner, décider et agir selon les principes bibliques..."
+            }
+        ];
+
+        const listContainer = document.getElementById("enseignements-list");
+
+        // Créer les cartes pour chaque enseignement
+        enseignements.forEach((ens, index) => {
+            const card = document.createElement("div");
+            card.className = "card bg-white p-4 rounded shadow cursor-pointer hover:shadow-lg";
+            card.innerHTML = `
+                <h3 class="text-lg font-bold mb-2">${ens.titre}</h3>
+                <p class="text-gray-700 mb-2">${ens.contenu.slice(0, 100)}...</p>
+                <button class="bg-blue-700 text-white px-3 py-1 rounded" onclick="openModal(${index})">Lire la suite</button>
+            `;
+            listContainer.appendChild(card);
+        });
+
+        // Ouvrir modal
+        function openModal(index) {
+            const modal = document.getElementById("modal-lecture");
+            document.getElementById("modal-title").innerText = enseignements[index].titre;
+            document.getElementById("modal-content").innerText = enseignements[index].contenu;
+            modal.classList.remove("hidden");
+        }
+
+        // Fermer modal
+        function closeModal() {
+            document.getElementById("modal-lecture").classList.add("hidden");
+        }
+    </script>
+
+</body>
+</html>

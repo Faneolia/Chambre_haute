@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enseignements - La Chambre Haute de Prière</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<!-- Barre de navigation -->
+<header class="bg-purple-600 text-white p-4 fixed w-full top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <h1 class="text-xl font-bold">La Chambre Haute de Prière</h1>
+        <nav>
+            <ul class="flex space-x-4">
+                <li><a href="enseignements.html" class="text-yellow-300 font-bold">Enseignements</a></li>
+                <li><a href="temoignages.html" class="hover:text-yellow-300 transition">Témoignages</a></li>
+                <li><a href="prieres.html" class="hover:text-yellow-300 transition">Prières</a></li>
+                <li><a href="ouvrages.html" class="hover:text-yellow-300 transition">Ouvrages</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="pt-20 max-w-7xl mx-auto p-4">
+    <h2 class="text-2xl font-bold mb-4">Enseignements</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Carte d'enseignement -->
+        <div class="bg-white p-4 rounded-lg shadow card" data-book-id="enseignement1">
+            <h3 class="font-bold text-lg mb-2">L’importance de la prière quotidienne</h3>
+            <p class="mb-4 text-gray-700">Découvrez comment intégrer la prière dans votre vie quotidienne pour grandir spirituellement.</p>
+            <button class="download-btn bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 w-full" onclick="downloadBook('livres/enseignement1.pdf', 'L’importance de la prière quotidienne')">Télécharger</button>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow card" data-book-id="enseignement2">
+            <h3 class="font-bold text-lg mb-2">La foi et la confiance en Dieu</h3>
+            <p class="mb-4 text-gray-700">Apprenez à renforcer votre foi et votre confiance en Dieu dans toutes les situations.</p>
+            <button class="download-btn bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 w-full" onclick="downloadBook('livres/enseignement2.pdf', 'La foi et la confiance en Dieu')">Télécharger</button>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow card" data-book-id="enseignement3">
+            <h3 class="font-bold text-lg mb-2">Comment méditer la Parole de Dieu</h3>
+            <p class="mb-4 text-gray-700">Techniques et conseils pour méditer efficacement la Bible et approfondir votre relation avec Dieu.</p>
+            <button class="download-btn bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 w-full" onclick="downloadBook('livres/enseignement3.pdf', 'Comment méditer la Parole de Dieu')">Télécharger</button>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Fonction de téléchargement pour les enseignements
+    function downloadBook(url, title) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = title + '.pdf';
+        link.click();
+        alert('Téléchargement commencé : ' + title);
+    }
+</script>
+
+</body>
+</html>

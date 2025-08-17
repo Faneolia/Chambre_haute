@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Chambre Haute de Prière</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#prieres">Prières</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#enseignements">Enseignements</a></li>
+      <li><a href="#ouvrages">Ouvrages bibliques</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+    </ul>
+  </nav>
+
+  <!-- Accueil -->
+  <section id="accueil">
+    <h1>Bienvenue dans la Chambre Haute de Prière</h1>
+    <p>Retrouvez prières, témoignages, enseignements et ouvrages bibliques pour nourrir votre foi.</p>
+    <a class="whatsapp-btn" href="https://chat.whatsapp.com/EXEMPLE" target="_blank">Rejoindre notre groupe WhatsApp</a>
+  </section>
+
+  <!-- Prières -->
+  <section id="prieres">
+    <h2>Prières</h2>
+    <div class="content-list" id="prieres-list">
+      <!-- Exemple de prière -->
+      <article>
+        <h3>Prière du matin</h3>
+        <p>Contenu complet de la prière...</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section id="temoignages">
+    <h2>Témoignages</h2>
+    <div class="content-list" id="temoignages-list">
+      <article>
+        <h3>Témoignage d’un frère</h3>
+        <p>Contenu complet du témoignage...</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Enseignements -->
+  <section id="enseignements">
+    <h2>Enseignements</h2>
+    <div class="content-list" id="enseignements-list">
+      <article>
+        <h3>Enseignement sur la foi</h3>
+        <p>Contenu complet de l’enseignement...</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Ouvrages Bibliques -->
+  <section id="ouvrages">
+    <h2>Ouvrages Bibliques</h2>
+    <div class="books-list">
+      <article class="book">
+        <h3>Le Livre de la Foi</h3>
+        <p>Description courte du livre.</p>
+        <button onclick="payWithPayPal('Le Livre de la Foi', 10)">Acheter via PayPal (10€)</button>
+        <button onclick="showMobileMoneyQR('Airtel')">Payer Airtel Money</button>
+        <button onclick="showMobileMoneyQR('Moov')">Payer Moov Money</button>
+      </article>
+    </div>
+    <div id="qr-code-container"></div>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter">
+    <h2>Recevez nos méditations</h2>
+    <p>Abonnez-vous à notre newsletter pour recevoir chaque semaine une prière, un enseignement et des ressources spirituelles directement dans votre boîte email.</p>
+    <form id="newsletter-form">
+      <input type="email" placeholder="Votre email" required>
+      <button type="submit">S’abonner</button>
+    </form>
+    <p id="newsletter-message"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

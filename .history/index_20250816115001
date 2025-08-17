@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Chambre Haute de Prière</title>
+  <meta name="description" content="Prières, témoignages, enseignements et ouvrages bibliques. Rejoignez notre groupe de prière WhatsApp." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="wrap">
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="brand" href="#accueil" data-link>
+          <img src="logo.jpg" class="logo" aria-hidden="true"></img>
+          <span>
+            <h1>La Chambre Haute de Prière</h1>
+            <small>Prières • Témoignages • Enseignements • Ouvrages</small>
+          </span>
+        </a>
+        <div class="menu" role="tablist" aria-label="Rubriques du site">
+                      <a class="cta" href="#accueil" data-link>Accueil</a>
+          <a class="tab" role="tab" aria-controls="prières" href="./Pages/Prière.html" data-link>Prières</a>
+          <a class="tab" role="tab" aria-controls="temoignages" href="./Pages/temoignages.html" data-link>Témoignages</a>
+          <a class="tab" role="tab" aria-controls="enseignements" href="./Pages/enseignements.html" data-link>Enseignements</a>
+          <a class="tab" role="tab" aria-controls="ouvrages" href="./Pages/ouvrages.html" data-link>Ouvrages</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1">
+    <!-- Accueil / Hero -->
+    <section id="accueil" data-route>
+      <div class="hero">
+        <div class="hero-grid">
+          <div class="hero-card" aria-labelledby="h-title">
+            <span class="badge">Site chrétien</span>
+            <span class="badge">Libreville, Gabon</span>
+            <h2 id="h-title">Un lieu pour prier, apprendre et témoigner</h2>
+            <p>
+              Bienvenue à <strong>La Chambre Haute de Prière</strong>. Ici, vous trouverez des prières par thématiques, des témoignages édifiants, des enseignements bibliques solides, et une sélection d’ouvrages pour nourrir votre foi.
+            </p>
+            <div class="hero-badges" aria-label="Thématiques populaires">
+              <span class="chip">Famille</span>
+              <span class="chip">Guérison</span>
+              <span class="chip">Protection</span>
+              <span class="chip">Foi</span>
+              <span class="chip">Sagesse</span>
+            </div>
+            <div class="actions" style="margin-top:14px">
+              <a class="btn primary" href="#prieres" data-link>Explorer les prières</a>
+              <a class="btn" href="#enseignements" data-link>Lire un enseignement</a>
+            </div>
+          </div>
+          <aside class="hero-verse" aria-label="Verset du jour">
+            <div class="verse-ref">Psaume 121:1-2</div>
+            <div class="verse-text">« Je lève mes yeux vers les montagnes… D’où me viendra le secours ? Le secours me vient de l’Éternel, qui a fait les cieux et la terre. »</div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Aperçus rapides -->
+      <section>
+        <div class="section-head">
+          <h3>Découvrir les rubriques</h3>
+          <p>Parcourez nos contenus récents</p>
+        </div>
+        <div class="grid">
+          <article class="card col-3">
+            <h4>Prières par thématiques</h4>
+            <p>Des prières courtes et longues, classées par besoins : santé, famille, protection, service, etc.</p>
+            <div class="actions">
+              <a class="btn" href="#prieres" data-link>Voir toutes les prières</a>
+            </div>
+          </article>
+          <article class="card col-3">
+            <h4>Témoignages édifiants</h4>
+            <p>Des récits de ce que Dieu fait dans les vies, pour encourager et fortifier votre foi.</p>
+            <div class="actions">
+              <a class="btn" href="#temoignages" data-link>Lire les témoignages</a>
+            </div>
+          </article>
+          <article class="card col-3">
+            <h4>Enseignements bibliques</h4>
+            <p>Des enseignements clairs et fidèles à la Parole, pour grandir en maturité.</p>
+            <div class="actions">
+              <a class="btn" href="#enseignements" data-link>Accéder aux enseignements</a>
+            </div>
+          </article>
+          <article class="card col-3">
+            <h4>Ouvrages & ressources</h4>
+            <p>Une bibliothèque d’ouvrages bibliques gratuits ou recommandés, avec fiches détaillées.</p>
+            <div class="actions">
+              <a class="btn" href="#ouvrages" data-link>Parcourir la bibliothèque</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- Prières -->
+    <section id="prieres" data-route class="hidden" aria-labelledby="pr-title">
+      <div class="section-head">
+        <div>
+          <h3 id="pr-title">Prières</h3>
+          <p>Consultez toutes les prières par thèmes et besoins</p>
+        </div>
+        <div class="tools" role="search">
+          <input id="search-prieres" class="input" placeholder="Rechercher une prière… (ex: famille, guérison)" aria-label="Rechercher dans Prières" />
+          <select id="filter-prieres" class="select" aria-label="Filtrer par thématique">
+            <option value="">Toutes les thématiques</option>
+          </select>
+        </div>
+      </div>
+      <div id="list-prieres" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Témoignages -->
+    <section id="temoignages" data-route class="hidden" aria-labelledby="te-title">
+      <div class="section-head">
+        <div>
+          <h3 id="te-title">Témoignages</h3>
+          <p>Des histoires vraies qui fortifient la foi</p>
+        </div>
+        <div class="tools" role="search">
+          <input id="search-temoignages" class="input" placeholder="Rechercher un témoignage…" aria-label="Rechercher dans Témoignages" />
+        </div>
+      </div>
+      <div id="list-temoignages" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Enseignements -->
+    <section id="enseignements" data-route class="hidden" aria-labelledby="en-title">
+      <div class="section-head">
+        <div>
+          <h3 id="en-title">Enseignements</h3>
+          <p>Méditations et études bibliques pour grandir</p>
+        </div>
+        <div class="tools" role="search">
+          <input id="search-enseignements" class="input" placeholder="Rechercher un enseignement…" aria-label="Rechercher dans Enseignements" />
+          <select id="filter-enseignements" class="select" aria-label="Filtrer par catégorie">
+            <option value="">Toutes les catégories</option>
+            <option>Foi</option>
+            <option>Prière</option>
+            <option>Famille</option>
+            <option>Discipulat</option>
+          </select>
+        </div>
+      </div>
+      <div id="list-enseignements" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Ouvrages -->
+    <section id="ouvrages" data-route class="hidden" aria-labelledby="ov-title">
+      <div class="section-head">
+        <div>
+          <h3 id="ov-title">Ouvrages</h3>
+          <p>Bibliothèque d’ouvrages bibliques et ressources</p>
+        </div>
+        <div class="tools">
+          <input id="search-ouvrages" class="input" placeholder="Rechercher un ouvrage…" aria-label="Rechercher dans Ouvrages" />
+          <select id="filter-ouvrages" class="select" aria-label="Filtrer par type">
+            <option value="">Tous les types</option>
+            <option>Livre PDF</option>
+            <option>Guide</option>
+            <option>Audio</option>
+          </select>
+        </div>
+      </div>
+      <div id="list-ouvrages" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <section id="newsletter">
+    <h2>Recevez nos méditations</h2>
+    <p>Abonnez-vous à notre newsletter pour recevoir chaque semaine une prière, un enseignement et des ressources spirituelles directement dans votre boîte email.</p>
+    <form id="newsletter-form">
+      <input type="email" placeholder="Votre email" required>
+      <button type="submit">S’abonner</button>
+    </form>
+    <p id="newsletter-message"></p>
+  </section>
+
+  <footer class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>À propos</h4>
+        <p>
+          La Chambre Haute de Prière est une initiative chrétienne dédiée à la prière, à l’enseignement de la Parole et au partage de témoignages qui glorifient Dieu.
+        </p>
+      </div>
+      <div>
+        <h4>Rubriques</h4>
+        <p><a href="#prieres" data-link>Prières</a></p>
+        <p><a href="#temoignages" data-link>Témoignages</a></p>
+        <p><a href="#enseignements" data-link>Enseignements</a></p>
+        <p><a href="#ouvrages" data-link>Ouvrages</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email : contact@chambrehaute.example</p>
+        <p>Libreville, Gabon</p>
+      </div>
+    </div>
+    <div class="fine">© <span id="year"></span> La Chambre Haute de Prière. Tous droits réservés.</div>
+  </footer>
+
+  <!-- Barre WhatsApp collante -->
+  <div class="whats-stick" role="region" aria-label="Rejoindre le groupe de prière WhatsApp">
+    <div class="whats-inner">
+      <p>Rejoignez notre groupe de prière quotidien sur WhatsApp.</p>
+      <a id="whatsLink" class="whats-btn" href="#" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Modale pour lecture complète -->
+  <dialog id="reader">
+    <div class="modal" role="document">
+      <div class="modal-head">
+        <h4 id="reader-title" style="margin:0"></h4>
+        <button class="close-x" data-close>Fermer</button>
+      </div>
+      <div class="modal-body">
+        <div class="meta" id="reader-meta"></div>
+        <div id="reader-content" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

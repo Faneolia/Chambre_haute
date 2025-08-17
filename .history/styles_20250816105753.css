@@ -1,0 +1,98 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background: #f9f9f9;
+  color: #333;
+}
+
+nav {
+  background: #005f99;
+  padding: 10px 20px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  margin-right: 15px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 40px 20px;
+}
+
+h1, h2 {
+  color: #005f99;
+}
+
+.whatsapp-btn {
+  display: inline-block;
+  background: #25D366;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.books-list button {
+  margin: 5px 5px 5px 0;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.books-list button:nth-child(1) {
+  background: #003366;
+  color: white;
+}
+
+.books-list button:nth-child(2),
+.books-list button:nth-child(3) {
+  background: #0077b6;
+  color: white;
+}
+
+#qr-code-container img {
+  margin-top: 15px;
+  max-width: 200px;
+}
+
+form input {
+  padding: 10px;
+  margin-right: 10px;
+  width: 250px;
+}
+
+form button {
+  padding: 10px 20px;
+  background: #005f99;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.testimony-list {
+  margin-top: 20px;
+}
+
+.testimony-item {
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}

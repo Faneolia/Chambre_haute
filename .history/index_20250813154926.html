@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="styles.css">
+    <title>Lumière Spirituelle - Prières et Enseignements</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">✨ Lumière Spirituelle</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')" class="active">Accueil</a></li>
+                <li><a href="#" onclick="showSection('prayers')">Prières</a></li>
+                <li><a href="#" onclick="showSection('teachings')">Enseignements</a></li>
+                <li><a href="#" onclick="showSection('books')">Ouvrages</a></li>
+                <li><a href="#" onclick="showSection('testimonies')">Témoignages</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Section Accueil -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <h1>Bienvenue dans votre espace spirituel</h1>
+                    <p>Trouvez la paix, l'inspiration et la guidance à travers nos prières, enseignements et témoignages</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card" onclick="showSection('prayers')">
+                        <h3>🙏 Prières Thématiques</h3>
+                        <p>Découvrez des prières adaptées à chaque moment de votre vie : gratitude, guérison, protection, guidance et bien plus.</p>
+                    </div>
+                    
+                    <div class="card" onclick="showSection('teachings')">
+                        <h3>📖 Enseignements</h3>
+                        <p>Approfondissez votre foi avec nos enseignements inspirants et nos réflexions spirituelles.</p>
+                    </div>
+                    
+                    <div class="card" onclick="showSection('books')">
+                        <h3>📚 Ouvrages Bibliques</h3>
+                        <p>Explorez une collection d'ouvrages bibliques et de commentaires pour enrichir votre compréhension.</p>
+                    </div>
+                    
+                    <div class="card" onclick="showSection('testimonies')">
+                        <h3>💫 Témoignages</h3>
+                        <p>Laissez-vous inspirer par les témoignages de foi et partagez votre propre expérience spirituelle.</p>
+                    </div>
+                    <div class="card" onclick="showSection('contact')">
+                        <h3>📞 Contact</h3>
+                        <p>Contactez-nous pour toute question, demande de prière ou pour rejoindre notre communauté spirituelle.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Prières -->
+            <section id="prayers" class="section">
+                <div class="content-section">
+                    <h2>Prières par Thèmes</h2>
+                    <p>Choisissez un thème qui correspond à votre besoin du moment :</p>
+                    
+                    <div class="prayer-themes">
+                        <button class="theme-btn active" onclick="showPrayer('gratitude')">Gratitude</button>
+                        <button class="theme-btn" onclick="showPrayer('protection')">Protection</button>
+                        <button class="theme-btn" onclick="showPrayer('guerison')">Guérison</button>
+                        <button class="theme-btn" onclick="showPrayer('guidance')">Guidance</button>
+                        <button class="theme-btn" onclick="showPrayer('paix')">Paix</button>
+                        <button class="theme-btn" onclick="showPrayer('famille')">Famille</button>
+                    </div>
+                    
+                    <div id="prayer-display" class="prayer-content">
+                        <h3>Prière de Gratitude</h3>
+                        <p><em>"Seigneur, je Te remercie pour toutes Tes bénédictions. Merci pour ce nouveau jour, pour la santé, pour l'amour qui m'entoure..."</em></p>
+                        <button class="btn" onclick="showPrayerDetail('gratitude')" style="margin-top: 1rem;">Lire la prière complète</button>
+                    </div>
+                </div>
+                
+                <!-- Détails des prières -->
+                <div id="prayer-detail" class="detail-section">
+                    <button class="back-btn" onclick="showSection('prayers')">← Retour aux prières</button>
+                    <div id="prayer-detail-content" class="detail-content">
+                        <!-- Contenu généré dynamiquement -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Enseignements -->
+            <section id="teachings" class="section">
+                <div class="content-section">
+                    <h2>Enseignements Spirituels</h2>
+                    
+                    <div class="cards-grid">
+                        <div class="card" onclick="showTeachingDetail('foi-action')">
+                            <h3>La Foi en Action</h3>
+                            <p>La foi ne se limite pas à la croyance, elle doit se manifester par nos actions quotidiennes. Découvrez comment vivre votre foi de manière concrète et transformer votre vie et celle des autres.</p>
+                        </div>
+                        
+                        <div class="card" onclick="showTeachingDetail('pardon')">
+                            <h3>Le Pardon Libérateur</h3>
+                            <p>Le pardon est l'un des enseignements les plus profonds de la spiritualité. Apprenez comment le pardon peut vous libérer des chaînes du ressentiment et ouvrir votre cœur à l'amour véritable.</p>
+                        </div>
+                        
+                        <div class="card" onclick="showTeachingDetail('priere-contemplative')">
+                            <h3>La Prière Contemplative</h3>
+                            <p>Explorez les différentes formes de prière et découvrez comment développer une relation plus profonde avec le divin à travers la méditation et la contemplation.</p>
+                        </div>
+                        
+                        <div class="card" onclick="showTeachingDetail('service')">
+                            <h3>Servir les Autres</h3>
+                            <p>Le service désintéressé est au cœur de la vie spirituelle. Découvrez comment le fait de servir les autres peut transformer votre perspective et enrichir votre propre chemin spirituel.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Détails des enseignements -->
+                <div id="teaching-detail" class="detail-section">
+                    <button class="back-btn" onclick="showSection('teachings')">← Retour aux enseignements</button>
+                    <div id="teaching-detail-content" class="detail-content">
+                        <!-- Contenu généré dynamiquement -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Ouvrages -->
+            <section id="books" class="section">
+                <div class="content-section">
+                    <h2>Ouvrages Bibliques et Spirituels</h2>
+                    
+                    <div class="cards-grid">
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=120&h=160&fit=crop&auto=format" alt="Les Psaumes" class="book-cover">
+                            <div class="book-info">
+                                <div class="book-title">Les Psaumes - Chants de l'Âme</div>
+                                <p>Une collection des plus beaux psaumes avec commentaires et réflexions pour nourrir votre âme au quotidien.</p>
+                                <div class="book-price">25,00 €</div>
+                                <button class="buy-btn" onclick="buyBook('psaumes')">Acheter maintenant</button>
+                            </div>
+                        </div>
+                        
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=160&fit=crop&auto=format" alt="Les Paraboles" class="book-cover">
+                            <div class="book-info">
+                                <div class="book-title">Les Paraboles de Jésus</div>
+                                <p>Découvrez la sagesse intemporelle des paraboles et leur application dans notre vie moderne.</p>
+                                <div class="book-price">22,00 €</div>
+                                <button class="buy-btn" onclick="buyBook('paraboles')">Acheter maintenant</button>
+                            </div>
+                        </div>
+                        
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=120&h=160&fit=crop&auto=format" alt="Les Béatitudes" class="book-cover">
+                            <div class="book-info">
+                                <div class="book-title">Les Béatitudes - Chemin vers le Bonheur</div>
+                                <p>Un guide pratique pour vivre selon les enseignements des Béatitudes et trouver le véritable bonheur.</p>
+                                <div class="book-price">28,00 €</div>
+                                <button class="buy-btn" onclick="buyBook('beatitudes')">Acheter maintenant</button>
+                            </div>
+                        </div>
+                        
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=120&h=160&fit=crop&auto=format" alt="Lettres de Paul" class="book-cover">
+                            <div class="book-info">
+                                <div class="book-title">Les Lettres de Paul - Sagesse Apostolique</div>
+                                <p>Explorez les lettres de l'apôtre Paul et découvrez leurs enseignements sur la foi, l'amour et la vie en communauté.</p>
+                                <div class="book-price">30,00 €</div>
+                                <button class="buy-btn" onclick="buyBook('paul')">Acheter maintenant</button>
+                            </div>
+                        </div>
+                        
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=120&h=160&fit=crop&auto=format" alt="Évangile au Quotidien" class="book-cover">
+                            <div class="book-info">
+                                <div class="book-title">L'Évangile au Quotidien</div>
+                                <p>Comment vivre l'Évangile dans nos activités quotidiennes et témoigner de notre foi par nos actes.</p>
+                                <div class="book-price">24,00 €</div>
+                                <button class="buy-btn" onclick="buyBook('evangile')">Acheter maintenant</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Témoignages -->
+            <section id="testimonies" class="section">
+                <div class="content-section">
+                    <h2>Témoignages de Foi</h2>
+                    
+                    <div class="testimony-list">
+                        <div class="testimony-item">
+                            <div class="testimony-title">Marie - Guérison Miraculeuse</div>
+                            <p>"Après des années de maladie, j'ai trouvé la guérison non seulement dans mon corps, mais aussi dans mon âme grâce à la prière et à la foi. Dieu m'a montré que Sa grâce suffit en toutes circonstances."</p>
+                        </div>
+                        
+                        <div class="testimony-item">
+                            <div class="testimony-title">Jean - Transformation de Vie</div>
+                            <p>"J'étais perdu dans les addictions et la désespoir. Mais Dieu m'a tendu la main et m'a donné une nouvelle vie. Aujourd'hui, je témoigne de Sa miséricorde infinie."</p>
+                        </div>
+                        
+                        <div class="testimony-item">
+                            <div class="testimony-title">Sarah - Réconciliation Familiale</div>
+                            <p>"Notre famille était brisée par des années de conflits. Grâce à la prière et au pardon, nous avons retrouvé l'unité et l'amour. Dieu restaure ce qui semblait impossible."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Partagez Votre Témoignage</h3>
+                        <form id="testimony-form">
+                            <div class="form-group">
+                                <label for="name">Votre prénom :</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="title">Titre de votre témoignage :</label>
+                                <input type="text" id="title" name="title" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="testimony">Votre témoignage :</label>
+                                <textarea id="testimony" name="testimony" rows="6" required placeholder="Partagez votre expérience spirituelle..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">Partager mon témoignage</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section Contact -->
+            <section id="contact" class="section">
+                <div class="content-section">
+                    <h2>Nous Contacter</h2>
+                    <p>Nous sommes là pour vous accompagner dans votre cheminement spirituel. N'hésitez pas à nous contacter.</p>
+                    
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>📧 Email</h3>
+                            <p>Écrivez-nous pour toute question, demande de prière ou conseil spirituel.</p>
+                            <p><strong>contact@lumiere-spirituelle.org</strong></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>📞 Téléphone</h3>
+                            <p>Appelez-nous pour un entretien pastoral ou une urgence spirituelle.</p>
+                            <p><strong>+241 01 23 45 67</strong></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>🏛️ Adresse</h3>
+                            <p>Venez nous rencontrer dans notre centre spirituel.</p>
+                            <p><strong>123 Boulevard de la Paix<br>Libreville, Gabon</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section" style="margin-top: 2rem;">
+                        <h3>Formulaire de Contact</h3>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Votre nom :</label>
+                                <input type="text" id="contact-name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-email">Votre email :</label>
+                                <input type="email" id="contact-email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-subject">Sujet :</label>
+                                <select id="contact-subject" name="subject" required>
+                                    <option value="">Choisissez un sujet</option>
+                                    <option value="prayer">Demande de prière</option>
+                                    <option value="counseling">Conseil spirituel</option>
+                                    <option value="teaching">Question sur les enseignements</option>
+                                    <option value="book">Information sur les ouvrages</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-message">Votre message :</label>
+                                <textarea id="contact-message" name="message" rows="6" required placeholder="Exprimez votre demande ou vos questions..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">Envoyer le message</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Bouton WhatsApp -->
+        <a href="https://wa.me/24101234567?text=Bonjour%2C%20j'aimerais%20rejoindre%20le%20groupe%20de%20prière%20en%20ligne" class="whatsapp-btn" target="_blank">
+            <span>📱</span>
+            <span>Rejoindre le groupe de prière</span>
+        </a>
+    </main>
+
+    sc
+</body>
+</html>
